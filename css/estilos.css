@@ -1,3 +1,10 @@
+/* ========== Reset ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 /* ========== Tokens de color ========== */
 :root {
   /* Fonts */
@@ -51,7 +58,10 @@
 
 /* ========== Base ========== */
 body {
-  margin: 0;
+  width: 393px;
+  margin: auto;
+  /* margin-inline: auto; */
+  padding-inline: 16px;
   padding-bottom: 4.5rem;
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -151,11 +161,12 @@ button[aria-label] {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
-  margin: 2rem;
+  margin: 1rem;
   padding: 1rem;
   background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
+  margin-block-end: 1rem;
 
   .card-title {
     margin: 0;
@@ -199,7 +210,9 @@ button[aria-label] {
   }
 
   .card-buy {
+    display: inline-block;
     padding: 0.5rem 1rem;
+    min-height: 44px;
     border: none;
     border-radius: 6px;
     background-color: var(--brand);
@@ -346,6 +359,9 @@ nav {
   inset: auto 0 0 0;
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
+  width: 393px;
+  margin-inline: auto;
+  padding-inline: 16px;
 
   ul {
     display: flex;

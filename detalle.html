@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La paciente silenciosa · Trastienda</title>
+    <!-- Preconexión DNS y TLS anticipada con los servidores de fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Carga de la hoja de estilos con display=swap -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html" aria-label="Volver al inicio">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+        </a>
+    </header>
+
+    <main class="book-detail">
+        <h1 class="book-title">La paciente silenciosa</h1>
+        <p class="book-author">Alex Michaelides</p>
+
+        <div class="book-cover-wrap">
+            <img class="card-cover" src="img/paciente-silenciosa.jpg" alt="Portada de La paciente silenciosa" width="331" height="500">
+            <span class="badge badge--featured">Más vendido</span>
+        </div>
+
+        <p class="book-price">14,90 €</p>
+
+        <button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+
+        <section class="book-synopsis">
+            <h2>Sinopsis</h2>
+            <p>Alicia Berenson tenía una vida aparentemente perfecta: era una pintora de éxito, estaba casada con un fotógrafo de moda y vivía en una gran casa en una de las zonas más exclusivas de Londres. Una noche, su marido Gabriel volvió tarde a casa y Alicia le disparó cinco veces en la cara. Desde entonces no ha vuelto a pronunciar una sola palabra.</p>
+            <p>Theo Faber, un psicoterapeuta criminal obsesionado con el caso, está decidido a hacerla hablar y descubrir qué ocurrió aquella noche. Su búsqueda de la verdad le llevará por un camino mucho más peligroso de lo que imaginaba.</p>
+        </section>
+
+        <section>
+            <h2>Ficha técnica</h2>
+            <ul class="book-specs">
+                <li>ISBN: 978-84-204-3546-8</li>
+                <li>Páginas: 384</li>
+                <li>Editorial: Alfaguara</li>
+                <li>Encuadernación: Tapa blanda con solapas</li>
+            </ul>
+        </section>
+    </main>
+
+    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+        <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+        <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+        <a href="carrito.html">Ir a la cesta</a>
+        <form method="dialog">
+            <button type="submit">Seguir comprando</button>
+        </form>
+    </dialog>
+</body>
+
+</html>

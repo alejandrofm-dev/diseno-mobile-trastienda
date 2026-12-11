@@ -102,6 +102,22 @@ header {
     margin-right: auto;
     font-weight: 700;
   }
+
+  /* Enlace de solo icono (volver): área táctil de 44 px */
+  > a[aria-label] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+
+    &:hover {
+      color: var(--brand);
+      background-color: var(--color-neutral-100);
+    }
+  }
 }
 
 a {
@@ -207,6 +223,80 @@ button[aria-label] {
   }
 }
 
+/* Badge flotando sobre la portada (tarjetas y ficha) */
+.card .badge,
+.book-cover-wrap .badge {
+  margin: 0;
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
+}
+
+/* Badge destacado con punto indicador */
+.badge--featured::before {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-inline-end: 0.35rem;
+  border-radius: 50%;
+  background-color: var(--brand);
+  vertical-align: middle;
+}
+
+/* ========== Componentes reutilizables ========== */
+/* Portada de libro */
+.card-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center top;
+  background-color: var(--color-neutral-100);
+}
+
+/* Botón principal (tarjetas y ficha) */
+.card button,
+.btn-primary {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  min-height: 44px;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--brand);
+  color: var(--bg-surface);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--brand-hover);
+    color: var(--bg-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--brand-hover);
+    outline-offset: 2px;
+  }
+}
+
+/* Línea de acento bajo los títulos de sección */
+section > h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-block-start: 0.4rem;
+  border-radius: 9999px;
+  background-color: var(--brand);
+}
+
+/* Texto seleccionado con la paleta de la marca */
+::selection {
+  background-color: var(--color-primary-100);
+  color: var(--text-main);
+}
+
 /* ========== Tarjeta (index) ========== */
 .card {
   display: flex;
@@ -227,14 +317,6 @@ button[aria-label] {
 
   &:hover {
     box-shadow: var(--shadow-md);
-  }
-
-  .card-cover {
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    object-position: center top;
-    background-color: var(--color-neutral-100);
   }
 
   .card-title {
@@ -277,37 +359,6 @@ button[aria-label] {
   .descuento {
     color: var(--brand);
   }
-
-  .badge {
-    margin: 0;
-    position: absolute;
-    inset-block-start: 0.75rem;
-    inset-inline-start: 0.75rem;
-    z-index: 1;
-  }
-
-  .card-buy {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    min-height: 44px;
-    border: none;
-    border-radius: var(--radius-md);
-    background-color: var(--brand);
-    color: var(--bg-surface);
-    font-weight: 600;
-    cursor: pointer;
-
-    &:hover {
-      background-color: var(--brand-hover);
-      color: var(--bg-surface);
-      box-shadow: var(--shadow-md);
-    }
-
-    &:focus-visible {
-      outline: 3px solid var(--brand-hover);
-      outline-offset: 2px;
-    }
-  }
 }
 
 /* Primera tarjeta de cada sección */
@@ -322,6 +373,85 @@ article:has(.badge:not(:empty)) {
     var(--bg-surface) 90%,
     var(--color-accent-oklch)
   );
+}
+
+/* ========== Ficha de libro (detalle) ========== */
+.book-detail {
+  padding-block-start: 1rem;
+
+  .book-title {
+    margin: 0;
+    color: var(--text-main);
+    font-size: var(--text-2xl);
+    text-align: start;
+    text-transform: none;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .book-author {
+    margin: 0.25rem 0 1rem;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .book-cover-wrap {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .card-cover {
+    width: 200px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  .book-price {
+    margin: 1rem 0;
+    color: var(--brand);
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  h2 {
+    margin-inline: 0;
+  }
+}
+
+/* Sinopsis con capitular editorial */
+.book-synopsis {
+  max-width: 65ch;
+
+  p:first-of-type::first-letter {
+    float: left;
+    margin-inline-end: 0.4rem;
+    color: var(--brand);
+    font-family: var(--font-display);
+    font-size: 3.2em;
+    font-weight: 800;
+    line-height: 0.85;
+  }
+}
+
+/* Ficha técnica con viñetas de marca */
+.book-specs {
+  padding-inline-start: 1.25rem;
+
+  li {
+    padding-block: 0.25rem;
+  }
+
+  li::marker {
+    color: var(--brand);
+  }
 }
 
 /* ========== Carrito ========== */

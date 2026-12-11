@@ -23,7 +23,7 @@
                 <path d="m20 20-3.5-3.5"/>
             </svg>
         </button>
-        <button type="button" aria-label="Abrir menú">
+        <button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
@@ -33,7 +33,7 @@
     <main>
         <h1>Novela negra y thriller</h1>
 
-        <section>
+        <section id="novedades">
             <h2>Novedades</h2>
             <article class="card">
                 <img class="card-cover" src="img/paciente-silenciosa.jpg" alt="Portada de La paciente silenciosa" width="331" height="500" loading="lazy">
@@ -42,7 +42,7 @@
                 <p class="card-author">Alex Michaelides</p>
                 <p class="card-price">19,90</p>
                 <p class="card-price descuento">14,90</p>
-                <button type="button" class="card-buy">Comprar</button>
+                <button type="button" class="card-buy" commandfor="modal-cesta" command="show-modal" aria-label="Añadir a la cesta">Añadir a la cesta</button>
             </article>
             <article class="card">
                 <img class="card-cover" src="img/putin-palacio-invierno.jpg" alt="Portada de Putin en el palacio de Invierno" width="325" height="500" loading="lazy">
@@ -50,7 +50,7 @@
                 <h3 class="card-title"><a href="detalle.html">Putin en el palacio de Invierno</a></h3>
                 <p class="card-author">Pavel Stroilov</p>
                 <p class="card-price">19,90</p>
-                <button type="button" class="card-buy">Comprar</button>
+                <button type="button" class="card-buy" commandfor="modal-cesta" command="show-modal" aria-label="Añadir a la cesta">Añadir a la cesta</button>
             </article>
             <article class="card">
                 <img class="card-cover" src="img/cuervo-de-hierro.jpg" alt="Portada de El cuervo de Hierro" width="342" height="500" loading="lazy">
@@ -58,7 +58,7 @@
                 <h3 class="card-title"><a href="detalle.html">El cuervo de Hierro</a></h3>
                 <p class="card-author">Adolfo Barba</p>
                 <p class="card-price">19,90</p>
-                <button type="button" class="card-buy">Comprar</button>
+                <button  type="button" class="card-buy" commandfor="modal-cesta" command="show-modal" aria-label="Añadir a la cesta">Añadir a la cesta</button>
             </article>
             <article class="card">
                 <img class="card-cover" src="img/plata-o-plomo.jpg" alt="Portada de Plata o plomo" width="388" height="500" loading="lazy">
@@ -66,25 +66,25 @@
                 <h3 class="card-title"><a href="detalle.html">Plata o plomo</a></h3>
                 <p class="card-author">Juanjo Guarnido</p>
                 <p class="card-price">19,90</p>
-                <button type="button" class="card-buy">Comprar</button>
+                <button type="button" class="card-buy" commandfor="modal-cesta" command="show-modal" aria-label="Añadir a la cesta">Añadir a la cesta</button>
             </article>
         </section>
 
-        <section>
+        <section id="recomendados">
             <h2>Recomendados</h2>
             <article class="card">
                 <img class="card-cover" src="img/cuervo-de-hierro.jpg" alt="Portada de El cuervo de Hierro" width="342" height="500" loading="lazy">
                 <h3 class="card-title"><a href="detalle.html">El cuervo de Hierro</a></h3>
                 <p class="card-author">Thomas Harris</p>
                 <p class="card-price">19,90</p>
-                <button type="button" class="card-buy" aria-label="Añadir a la cesta">Añadir a la cesta</button>
+                <button type="button" class="card-buy" commandfor="modal-cesta" command="show-modal" aria-label="Añadir a la cesta">Añadir a la cesta</button>
             </article>
             <article class="card">
                 <img class="card-cover" src="img/plata-o-plomo.jpg" alt="Portada de Plata o plomo" width="388" height="500" loading="lazy">
                 <h3 class="card-title"><a href="detalle.html">Plata o plomo</a></h3>
                 <p class="card-author">Juanjo Guarnido</p>
                 <p class="card-price">19,90</p>
-                <button type="button" class="card-buy" aria-label="Añadir a la cesta">Añadir a la cesta</button>
+                <button type="button" class="card-buy" commandfor="modal-cesta" command="show-modal" aria-label="Añadir a la cesta">Añadir a la cesta</button>
             </article>
             <article class="card">
                 <img class="card-cover" src="img/alas-de-sangre.jpg" alt="Portada de Alas de sangre" width="326" height="500" loading="lazy">
@@ -92,7 +92,7 @@
                 <h3 class="card-title"><a href="detalle.html">Alas de sangre</a></h3>
                 <p class="card-author">Adolfo Barba</p>
                 <p class="card-price">19,90</p>
-                <button type="button" class="card-buy" aria-label="Añadir a la cesta">Añadir a la cesta</button>
+                <button type="button" class="card-buy" commandfor="modal-cesta" command="show-modal" aria-label="Añadir a la cesta">Añadir a la cesta</button>
             </article>
         </section>
     </main>
@@ -105,6 +105,31 @@
             <li><a href="perfil.html">Perfil</a></li>
         </ul>
     </nav>
+
+    <aside id="menu-drawer" popover class="drawer" aria-label="Menú de la librería">
+        <button type="button" class="drawer-close" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+        </button>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="explorar.html">Explorar</a></li>
+            <li><a href="index.html#novedades">Novedades</a></li>
+            <li><a href="index.html#recomendados">Recomendados</a></li>
+            <li><a href="carrito.html">Mi cesta</a></li>
+            <li><a href="perfil.html">Mi perfil</a></li>
+        </ul>
+    </aside>
+
+    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+        <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+        <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+        <a href="carrito.html">Ir a la cesta</a>
+        <form method="dialog">
+            <button type="submit">Seguir comprando</button>
+        </form>
+    </dialog>
 </body>
 
 </html>

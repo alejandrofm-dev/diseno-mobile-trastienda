@@ -64,6 +64,12 @@
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg:
     0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Escala de capas (z-index) y fondo de overlays */
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --bg-backdrop: rgb(15 23 42 / 0.55);
 }
 
 /* ========== Base ========== */
@@ -85,9 +91,12 @@ header {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1rem;
+  padding: 1rem;
   background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
+  border-block-end: 1px solid var(--border-subtle);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
 
   > a:first-child {
     margin-right: auto;
@@ -134,6 +143,7 @@ p {
 
 main {
   min-height: 100dvh;
+  padding-block-end: 5rem;
 }
 
 /* ========== Imágenes ========== */
@@ -212,6 +222,8 @@ button[aria-label] {
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+  position: relative;
+  isolation: isolate;
 
   &:hover {
     box-shadow: var(--shadow-md);
@@ -266,6 +278,14 @@ button[aria-label] {
     color: var(--brand);
   }
 
+  .badge {
+    margin: 0;
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 1;
+  }
+
   .card-buy {
     display: inline-block;
     padding: 0.5rem 1rem;
@@ -297,7 +317,11 @@ h2 + .card {
 
 /* Tarjetas con badge visible */
 article:has(.badge:not(:empty)) {
-  box-shadow: 0 0 0 3px var(--color-accent-oklch);
+  background-color: color-mix(
+    in oklch,
+    var(--bg-surface) 90%,
+    var(--color-accent-oklch)
+  );
 }
 
 /* ========== Carrito ========== */
@@ -412,15 +436,75 @@ article:has(.badge:not(:empty)) {
   }
 }
 
+/* ========== Drawer (menú lateral con popover) ========== */
+.drawer {
+  width: min(75vw, 295px);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  padding: 1rem;
+  border: 0;
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+
+  .drawer-close {
+    display: block;
+    margin-inline-start: auto;
+  }
+
+  ul {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 0.75rem 0.5rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+
+    &:hover {
+      background-color: var(--color-neutral-100);
+    }
+  }
+
+  &::backdrop {
+    background-color: var(--bg-backdrop);
+  }
+}
+
+/* ========== Modal (añadido a la cesta) ========== */
+.modal {
+  max-width: min(90vw, 350px);
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal::backdrop {
+  background-color: var(--bg-backdrop);
+}
+
 /* ========== Barra inferior (anidamiento nativo) ========== */
 nav {
-  position: fixed;
-  inset: auto 0 0 0;
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
-  width: 393px;
-  margin-inline: auto;
   padding-inline: 16px;
+
+  &[aria-label="Secciones de la app"] {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    max-width: 393px;
+    margin-inline: auto;
+    z-index: var(--z-sticky);
+  }
 
   ul {
     display: flex;
